@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexawave.code - Master Programming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Login Page Styles */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .login-logo-icon {
+            font-size: 3rem;
+            -webkit-text-fill-color: #667eea;
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #a0a0a0;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ddd;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-input::placeholder {
+            color: #666;
+        }
+
+        .password-toggle {
+            position: relative;
+        }
+
+        .toggle-password-btn {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #a0a0a0;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .toggle-password-btn:hover {
+            color: #667eea;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ddd;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-password:hover {
+            color: #764ba2;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .signup-link {
+            text-align: center;
+            color: #a0a0a0;
+            margin-top: 1.5rem;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            color: #764ba2;
+        }
+
+        .main-content {
+            display: none;
+        }
+
+        .main-content.show {
+            display: block;
+        }
+
+        .login-page.hide {
+            display: none;
+        }
+
+        .signup-page {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .signup-page.show {
+            display: flex;
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .back-to-login {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-to-login a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-to-login a:hover {
+            color: #764ba2;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .logo::before {
+            content: "⬡";
+            font-size: 2rem;
+            -webkit-text-fill-color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem 1rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-profile:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .dashboard-section {
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .certificate-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .cert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .cert-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .cert-status {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .cert-status.completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .cert-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-info {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .course-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .course-desc {
+            color: #a0a0a0;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .course-details {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .course-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .duration {
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .enroll-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .enroll-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 3rem 5%;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #a0a0a0;
+            margin-top: 0.5rem;
+        }
+
+        /* Certificate View Modal */
+        .certificate-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .certificate-modal.active {
+            display: flex;
+        }
+
+        .certificate-container {
+            background: #fff;
+            width: 100%;
+            max-width: 900px;
+            padding: 3rem;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(0, 0, 0, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .certificate-content {
+            border: 10px solid;
+            border-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) 1;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .cert-logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .cert-type {
+            font-size: 1.2rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .cert-main-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .cert-presented {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-name {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .cert-description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #eee;
+        }
+
+        .cert-footer-item {
+            text-align: center;
+        }
+
+        .cert-footer-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-footer-value {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .signature-line {
+            border-top: 2px solid #333;
+            width: 200px;
+            margin: 0 auto;
+            padding-top: 0.5rem;
+        }
+
+        .cert-id {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 0.8rem;
+            color: #999;
+            font-family: monospace;
+        }
+
+        .features-section {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+        }
+
+        .testimonials-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        /* Verify Certificate Page Styles */
+        .verify-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .verify-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .verify-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .verify-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .verify-desc {
+            color: #a0a0a0;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .verify-input-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .verify-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .verify-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .verify-input::placeholder {
+            color: #666;
+        }
+
+        .verify-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .verify-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .verify-result {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            border-radius: 15px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .verify-result.show {
+            display: block;
+        }
+
+        .verify-result.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .verify-result.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .result-details {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #a0a0a0;
+            font-weight: 600;
+        }
+
+        .result-value {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .download-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Profile Page Styles */
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .profile-header {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-role {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .profile-stat-label {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .profile-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 968px) {
+            .profile-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #a0a0a0;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #fff;
+            text-align: right;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .achievement-details h4 {
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .achievement-details p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .skill-level {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .edit-profile-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .edit-profile-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(102, 126, 234, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .activity-details h4 {
+            color: #fff;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .activity-details p {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <canvas class="canvas-container" id="canvas3d"></canvas>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="login-logo-text">
+                    <span class="login-logo-icon">⬡</span>
+                    hexawave.code
+                </div>
+            </div>
+            
+            <h2 class="login-title">Welcome Back!</h2>
+            <p class="login-subtitle">Login to continue your learning journey</p>
+            
+            <div id="loginError" class="error-message">
+                Invalid username or password. Please try again.
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="form-input" 
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-toggle">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="toggle-password-btn" onclick="togglePassword()">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="remember-forgot">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="alert('Please contact support@hexawave.code'); return false;">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            
+            <div class="signup-link">
+                Don't have an account? <a href="#" onclick="showSignup(); return false;">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="signup-page">
+        <div class="signup-container">
+            <div class="login-logo">
+                <div class="login-logo-text">
+                    <span class="login-logo-icon">⬡</span>
+                    hexawave.code
+                </div>
+            </div>
+            
+            <h2 class="login-title">Create Account</h2>
+            <p class="login-subtitle">Start your programming journey today</p>
+            
+            <div id="signupSuccess" class="success-message">
+                Account created successfully! Redirecting to login...
+            </div>
+            
+            <div id="signupError" class="error-message">
+                Username already exists. Please choose a different one.
+            </div>
+            
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First Name</label>
+                        <input 
+                            type="text" 
+                            id="firstName" 
+                            class="form-input" 
+                            placeholder="John"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last Name</label>
+                        <input 
+                            type="text" 
+                            id="lastName" 
+                            class="form-input" 
+                            placeholder="Doe"
+                            required
+                        >
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupEmail">Email</label>
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        class="form-input" 
+                        placeholder="john.doe@email.com"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupUsername">Username</label>
+                    <input 
+                        type="text" 
+                        id="signupUsername" 
+                        class="form-input" 
+                        placeholder="johndoe123"
+                        required
+                        minlength="4"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupPassword">Password</label>
+                    <div class="password-toggle">
+                        <input 
+                            type="password" 
+                            id="signupPassword" 
+                            class="form-input" 
+                            placeholder="Create a strong password"
+                            required
+                            minlength="6"
+                        >
+                        <button type="button" class="toggle-password-btn" onclick="toggleSignupPassword()">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <div class="password-toggle">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            class="form-input" 
+                            placeholder="Re-enter your password"
+                            required
+                            minlength="6"
+                        >
+                        <button type="button" class="toggle-password-btn" onclick="toggleConfirmPassword()">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="phoneNumber">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phoneNumber" 
+                        class="form-input" 
+                        placeholder="+91 98765 43210"
+                        required
+                    >
+                </div>
+                
+                <div class="remember-forgot" style="justify-content: flex-start;">
+                    <label class="remember-me">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>I agree to the Terms & Conditions</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="login-btn">Create Account</button>
+            </form>
+            
+            <div class="back-to-login">
+                Already have an account? <a href="#" onclick="showLogin(); return false;">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden until login) -->
+    <div class="main-content" id="mainContent">
+    <nav class="navbar">
+        <div class="logo" onclick="showPage('home')">hexawave.code</div>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('courses')">Courses</a>
+            <a onclick="showPage('dashboard')">My Dashboard</a>
+            <a onclick="showPage('verify')">Verify Certificate</a>
+            <a onclick="showPage('about')">About</a>
+            <div class="user-profile" onclick="showPage('profile')">
+                <div class="user-avatar">ST</div>
+                <span>Suryansh Tiwari</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <h1 class="floating">Master Programming Languages</h1>
+            <p>Get certified in the most in-demand programming languages with industry-recognized certificates</p>
+        </section>
+
+        <div class="stats-section">
+            <div class="stat-item">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Students Enrolled</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12+</div>
+                <div class="stat-label">Programming Languages</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Learning Support</div>
+            </div>
+        </div>
+
+        <section class="features-section">
+            <h2 class="section-title" style="text-align: center;">Why Choose Hexawave?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="feature-title">Industry Recognized</h3>
+                    <p class="feature-desc">Certificates valued by top tech companies worldwide</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3 class="feature-title">Expert Instructors</h3>
+                    <p class="feature-desc">Learn from industry professionals with years of experience</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Hands-on Projects</h3>
+                    <p class="feature-desc">Build real-world projects to strengthen your portfolio</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3 class="feature-title">Lifetime Access</h3>
+                    <p class="feature-desc">Access course materials anytime, anywhere forever</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials-section">
+            <h2 class="section-title" style="text-align: center;">What Our Students Say</h2>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Hexawave's Python course helped me land my dream job as a data scientist. The certificate is recognized everywhere!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RP</div>
+                    <div class="author-info">
+                        <h4>Rajesh Patel</h4>
+                        <p>Data Scientist at Tech Corp</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The Rust programming course was incredibly detailed. I went from beginner to building production-ready applications."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AS</div>
+                    <div class="author-info">
+                        <h4>Ananya Sharma</h4>
+                        <p>Software Engineer at StartupXYZ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="hero" style="padding: 2rem 5%;">
+            <h1>My Learning Dashboard</h1>
+            <p>Track your progress and manage your certificates</p>
+        </div>
+
+        <div class="dashboard-section">
+            <h2 class="section-title">My Certificates</h2>
+            <div class="certificates-grid">
+                <div class="certificate-card" onclick="showCertificate()">
+                    <div class="cert-header">
+                        <div class="cert-badge">🐍</div>
+                        <span class="cert-status completed">Completed</span>
+                    </div>
+                    <h3 class="cert-title">Python Programming</h3>
+                    <p class="cert-info">📅 Completed: November 2, 2025</p>
+                    <p class="cert-info">⏱ Duration: 20 hours</p>
+                    <p class="cert-info">🆔 Certificate ID: HW-PY-2025-ST-47821</p>
+                    <div class="cert-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); showCertificate()">View Certificate</button>
+                        <button class="btn btn-secondary" onclick="event.stopPropagation(); downloadCertificate()">Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 3rem;">Continue Learning</h2>
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="cert-header">
+                        <div class="cert-badge">☕</div>
+                        <span class="cert-status" style="background: rgba(251, 191, 36, 0.2); color: #fbbf24;">In Progress</span>
+                    </div>
+                    <h3 class="cert-title">Java Development</h3>
+                    <p class="cert-info">📊 Progress: 35%</p>
+                    <p class="cert-info">⏱ 14 hours remaining</p>
+                    <div class="cert-actions">
+                        <button class="btn btn-primary">Continue Learning</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="courses" class="page">
+        <div class="hero" style="padding: 2rem 5%;">
+            <h1>Available Courses</h1>
+            <p>Choose from our comprehensive programming courses</p>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">🔷</div>
+                <h3 class="course-title">C++ Programming</h3>
+                <p class="course-desc">Master object-oriented programming and system-level development with modern C++</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 8 weeks</span>
+                    <span class="course-detail-item">📚 45 lessons</span>
+                    <span class="course-detail-item">⭐ 4.8/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🐍</div>
+                <h3 class="course-title">Python Programming</h3>
+                <p class="course-desc">Learn the most versatile language for AI, data science, web development and automation</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 6 weeks</span>
+                    <span class="course-detail-item">📚 38 lessons</span>
+                    <span class="course-detail-item">⭐ 4.9/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Beginner</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">☕</div>
+                <h3 class="course-title">Java Development</h3>
+                <p class="course-desc">Build enterprise applications with the world's most popular programming language</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 10 weeks</span>
+                    <span class="course-detail-item">📚 52 lessons</span>
+                    <span class="course-detail-item">⭐ 4.7/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔵</div>
+                <h3 class="course-title">.NET Framework</h3>
+                <p class="course-desc">Develop modern applications with Microsoft's powerful cross-platform framework</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 8 weeks</span>
+                    <span class="course-detail-item">📚 42 lessons</span>
+                    <span class="course-detail-item">⭐ 4.6/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🦀</div>
+                <h3 class="course-title">Rust Programming</h3>
+                <p class="course-desc">Master memory-safe systems programming for high-performance applications</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 12 weeks</span>
+                    <span class="course-detail-item">📚 56 lessons</span>
+                    <span class="course-detail-item">⭐ 4.8/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Advanced</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">📱</div>
+                <h3 class="course-title">JavaScript</h3>
+                <p class="course-desc">Create interactive web applications and full-stack solutions with modern JS</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 7 weeks</span>
+                    <span class="course-detail-item">📚 40 lessons</span>
+                    <span class="course-detail-item">⭐ 4.9/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Beginner</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔷</div>
+                <h3 class="course-title">TypeScript</h3>
+                <p class="course-desc">Build scalable applications with type-safe JavaScript superset</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 6 weeks</span>
+                    <span class="course-detail-item">📚 35 lessons</span>
+                    <span class="course-detail-item">⭐ 4.8/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔺</div>
+                <h3 class="course-title">Go (Golang)</h3>
+                <p class="course-desc">Learn Google's fast and efficient programming language for cloud services</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 8 weeks</span>
+                    <span class="course-detail-item">📚 44 lessons</span>
+                    <span class="course-detail-item">⭐ 4.7/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">💎</div>
+                <h3 class="course-title">Ruby & Rails</h3>
+                <p class="course-desc">Develop elegant web applications with Ruby on Rails framework</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 7 weeks</span>
+                    <span class="course-detail-item">📚 39 lessons</span>
+                    <span class="course-detail-item">⭐ 4.6/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">⚙️</div>
+                <h3 class="course-title">C# Programming</h3>
+                <p class="course-desc">Master C# for game development, desktop apps, and enterprise solutions</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 9 weeks</span>
+                    <span class="course-detail-item">📚 48 lessons</span>
+                    <span class="course-detail-item">⭐ 4.8/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🐘</div>
+                <h3 class="course-title">PHP Development</h3>
+                <p class="course-desc">Build dynamic websites and server-side applications with modern PHP</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 6 weeks</span>
+                    <span class="course-detail-item">📚 36 lessons</span>
+                    <span class="course-detail-item">⭐ 4.5/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Beginner</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">🔶</div>
+                <h3 class="course-title">Swift Programming</h3>
+                <p class="course-desc">Create iOS and macOS applications with Apple's powerful language</p>
+                <div class="course-details">
+                    <span class="course-detail-item">⏱ 10 weeks</span>
+                    <span class="course-detail-item">📚 50 lessons</span>
+                    <span class="course-detail-item">⭐ 4.9/5</span>
+                </div>
+                <div class="course-meta">
+                    <span class="duration">Intermediate</span>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="hero" style="padding: 2rem 5%;">
+            <h1>About Hexawave.code</h1>
+            <p>Empowering developers worldwide with quality education</p>
+        </div>
+
+        <div class="dashboard-section">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.2rem; line-height: 1.8; color: #ddd; margin-bottom: 2rem;">
+                    Founded in 2020, Hexawave.code has become a leading platform for programming education. 
+                    We believe in making quality tech education accessible to everyone, everywhere.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; color: #ddd; margin-bottom: 2rem;">
+                    Our courses are designed by industry experts and updated regularly to reflect the latest 
+                    technologies and best practices. With over 50,000 students worldwide, we're building a 
+                    community of skilled developers ready to tackle tomorrow's challenges.
+                </p>
+            </div>
+
+            <div class="features-grid" style="margin-top: 3rem;">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Our Mission</h3>
+                    <p class="feature-desc">To democratize programming education and create a world where anyone can become a developer</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3 class="feature-title">Our Vision</h3>
+                    <p class="feature-desc">To be the most trusted platform for programming certifications globally</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">Our Values</h3>
+                    <p class="feature-desc">Excellence, accessibility, innovation, and community-driven learning</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verify Certificate Page -->
+    <div id="verify" class="page">
+        <div class="hero" style="padding: 2rem 5%;">
+            <h1>Verify Certificate</h1>
+            <p>Check the authenticity of any Hexawave certificate</p>
+        </div>
+
+        <div class="verify-section">
+            <div class="verify-box">
+                <div class="verify-icon">🔍</div>
+                <h2 class="verify-title">Certificate Verification</h2>
+                <p class="verify-desc">Enter a certificate ID to verify its authenticity and view details</p>
+                
+                <div class="verify-input-group">
+                    <input 
+                        type="text" 
+                        id="certificateIdInput" 
+                        class="verify-input" 
+                        placeholder="Enter Certificate ID (e.g., HW-PY-2025-ST-47821)"
+                        onkeypress="if(event.key === 'Enter') verifyCertificate()"
+                    >
+                    <button class="verify-btn" onclick="verifyCertificate()">Verify Certificate</button>
+                </div>
+
+                <div id="verifyResult" class="verify-result"></div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center; color: #a0a0a0;">
+                <h3 style="color: #fff; margin-bottom: 1rem;">Sample Certificate IDs to Try:</h3>
+                <p style="cursor: pointer; color: #667eea; margin: 0.5rem 0;" onclick="document.getElementById('certificateIdInput').value='HW-PY-2025-ST-47821'">
+                    HW-PY-2025-ST-47821 (Python - Suryansh Tiwari)
+                </p>
+                <p style="cursor: pointer; color: #667eea; margin: 0.5rem 0;" onclick="document.getElementById('certificateIdInput').value='HW-JV-2025-RP-38492'">
+                    HW-JV-2025-RP-38492 (Java - Rajesh Patel)
+                </p>
+                <p style="cursor: pointer; color: #667eea; margin: 0.5rem 0;" onclick="document.getElementById('certificateIdInput').value='HW-RS-2024-AS-29381'">
+                    HW-RS-2024-AS-29381 (Rust - Ananya Sharma)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <div class="hero" style="padding: 2rem 5%;">
+            <h1>Student Profile</h1>
+            <p>Manage your learning journey</p>
+        </div>
+
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar-large">ST</div>
+                <div class="profile-info">
+                    <h1 class="profile-name">Suryansh Tiwari</h1>
+                    <p class="profile-role">🎓 Student • Member since October 2025</p>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="profile-stat-number">1</div>
+                            <div class="profile-stat-label">Completed</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-number">1</div>
+                            <div class="profile-stat-label">In Progress</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-number">20</div>
+                            <div class="profile-stat-label">Hours Learned</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-number">4</div>
+                            <div class="profile-stat-label">Day Streak</div>
+                        </div>
+                    </div>
+                    <button class="edit-profile-btn" onclick="alert('Profile editing feature coming soon!')">✏️ Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="profile-sections">
+                <div class="profile-section">
+                    <h2 class="profile-section-title">📋 Personal Information</h2>
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">Suryansh Tiwari</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">suryansh.tiwari@email.com</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Phone</span>
+                        <span class="info-value">+91 98765 43210</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">Chennai, Tamil Nadu, India</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Student ID</span>
+                        <span class="info-value">HW-STU-2025-47821</span>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title">🏆 Achievements</h2>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-details">
+                            <h4>First Course Completed</h4>
+                            <p>Completed Python Programming</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-details">
+                            <h4>Fast Learner</h4>
+                            <p>Completed 20 hours in one week</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-details">
+                            <h4>4-Day Streak</h4>
+                            <p>Learning consistently</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title">💻 Skills Acquired</h2>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Java</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 35%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Problem Solving</span>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Data Structures</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h2 class="profile-section-title">📊 Recent Activity</h2>
+                    <div class="activity-item">
+                        <div class="activity-icon">✅</div>
+                        <div class="activity-details">
+                            <h4>Completed Python Programming</h4>
+                            <p>4 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📚</div>
+                        <div class="activity-details">
+                            <h4>Started Java Development Course</h4>
+                            <p>3 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🎯</div>
+                        <div class="activity-details">
+                            <h4>Completed Java Module 2</h4>
+                            <p>2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💡</div>
+                        <div class="activity-details">
+                            <h4>Earned Fast Learner Badge</h4>
+                            <p>1 day ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🔥</div>
+                        <div class="activity-details">
+                            <h4>Achieved 4-Day Learning Streak</h4>
+                            <p>Today</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="certificate-modal">
+        <div class="certificate-container">
+            <button class="close-btn" onclick="closeCertificate()">×</button>
+            <div class="certificate-content">
+                <div class="cert-logo">⬡</div>
+                <div class="cert-type">Certificate of Completion</div>
+                <h1 class="cert-main-title">HEXAWAVE.CODE</h1>
+                
+                <p class="cert-presented">This certificate is proudly presented to</p>
+                <h2 class="cert-name">Suryansh Tiwari</h2>
+                
+                <p class="cert-description">
+                    For successfully completing the comprehensive <strong>Python Programming</strong> course,
+                    demonstrating exceptional understanding of Python fundamentals, object-oriented programming,
+                    data structures, and practical application development. Total duration: <strong>20 hours</strong>.
+                </p>
+                
+                <div class="cert-footer">
+                    <div class="cert-footer-item">
+                        <p class="cert-footer-label">Issue Date</p>
+                        <p class="cert-footer-value">November 2, 2025</p>
+                    </div>
+                    <div class="cert-footer-item">
+                        <div class="signature-line">
+                            <p class="cert-footer-value">Dr. Rajesh Kumar</p>
+                        </div>
+                        <p class="cert-footer-label">Course Director</p>
+                    </div>
+                    <div class="cert-footer-item">
+                        <p class="cert-footer-label">Certificate ID</p>
+                        <p class="cert-footer-value">HW-PY-2025-ST-47821</p>
+                    </div>
+                </div>
+                
+                <div class="cert-id">Verification: hexawave.code/verify/HW-PY-2025-ST-47821</div>
+            </div>
+            <div class="download-btns">
+                <button class="btn btn-primary" onclick="downloadCertificate()">📥 Download PDF</button>
+                <button class="btn btn-secondary" onclick="shareCertificate()">🔗 Share Certificate</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        // User Database (simulated)
+        let userDatabase = {
+            'suryanshtiwari8': {
+                password: 'admin',
+                firstName: 'Suryansh',
+                lastName: 'Tiwari',
+                email: 'suryansh.tiwari@email.com',
+                phone: '+91 98765 43210'
+            }
+        };
+
+        // Login Authentication
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        function showSignup() {
+            document.getElementById('loginPage').classList.add('hide');
+            document.getElementById('signupPage').classList.add('show');
+        }
+
+        function showLogin() {
+            document.getElementById('signupPage').classList.remove('show');
+            document.getElementById('loginPage').classList.remove('hide');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('loginError');
+            
+            // Check credentials
+            if (userDatabase[username] && userDatabase[username].password === password) {
+                // Successful login
+                isLoggedIn = true;
+                currentUser = username;
+                errorMessage.classList.remove('show');
+                
+                // Hide login page and show main content
+                document.getElementById('loginPage').classList.add('hide');
+                document.getElementById('mainContent').classList.add('show');
+                
+                // Show welcome message
+                setTimeout(() => {
+                    alert(`Welcome back, ${userDatabase[username].firstName} ${userDatabase[username].lastName}! 🎉`);
+                }, 300);
+            } else {
+                // Failed login
+                errorMessage.classList.add('show');
+                document.getElementById('password').value = '';
+                
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('signupEmail').value;
+            const username = document.getElementById('signupUsername').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const phone = document.getElementById('phoneNumber').value;
+            
+            const errorMessage = document.getElementById('signupError');
+            const successMessage = document.getElementById('signupSuccess');
+            
+            // Check if username already exists
+            if (userDatabase[username]) {
+                errorMessage.classList.add('show');
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 3000);
+                return;
+            }
+            
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match!';
+                errorMessage.classList.add('show');
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                    errorMessage.textContent = 'Username already exists. Please choose a different one.';
+                }, 3000);
+                return;
+            }
+            
+            // Create new user
+            userDatabase[username] = {
+                password: password,
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                phone: phone
+            };
+            
+            // Show success message
+            successMessage.classList.add('show');
+            
+            // Clear form
+            document.getElementById('signupForm').reset();
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+                showLogin();
+                alert('Account created successfully! Please login with your credentials.');
+            }, 2000);
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleBtn = event.target;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        function toggleSignupPassword() {
+            const passwordInput = document.getElementById('signupPassword');
+            const toggleBtn = event.target;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        function toggleConfirmPassword() {
+            const passwordInput = document.getElementById('confirmPassword');
+            const toggleBtn = event.target;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        // Certificate Database (in a real application, this would be on a server)
+        const certificateDatabase = {
+            'HW-PY-2025-ST-47821': {
+                studentName: 'Suryansh Tiwari',
+                courseName: 'Python Programming',
+                duration: '20 hours',
+                issueDate: 'November 2, 2025',
+                instructor: 'Dr. Rajesh Kumar',
+                grade: 'A+',
+                status: 'Valid'
+            },
+            'HW-JV-2025-RP-38492': {
+                studentName: 'Rajesh Patel',
+                courseName: 'Java Development',
+                duration: '40 hours',
+                issueDate: 'October 15, 2025',
+                instructor: 'Prof. Meera Singh',
+                grade: 'A',
+                status: 'Valid'
+            },
+            'HW-RS-2024-AS-29381': {
+                studentName: 'Ananya Sharma',
+                courseName: 'Rust Programming',
+                duration: '50 hours',
+                issueDate: 'September 8, 2024',
+                instructor: 'Dr. Vikram Malhotra',
+                grade: 'A+',
+                status: 'Valid'
+            }
+        };
+
+        // Verify Certificate Function
+        function verifyCertificate() {
+            const input = document.getElementById('certificateIdInput');
+            const resultDiv = document.getElementById('verifyResult');
+            const certId = input.value.trim().toUpperCase();
+
+            if (!certId) {
+                showError(resultDiv, 'Please enter a certificate ID');
+                return;
+            }
+
+            // Simulate API call delay
+            resultDiv.innerHTML = '<div class="result-icon">⏳</div><p style="color: #a0a0a0;">Verifying certificate...</p>';
+            resultDiv.className = 'verify-result show';
+
+            setTimeout(() => {
+                if (certificateDatabase[certId]) {
+                    showSuccess(resultDiv, certId, certificateDatabase[certId]);
+                } else {
+                    showError(resultDiv, 'Certificate not found. Please check the ID and try again.');
+                }
+            }, 1000);
+        }
+
+        function showSuccess(resultDiv, certId, certData) {
+            resultDiv.className = 'verify-result success show';
+            resultDiv.innerHTML = `
+                <div class="result-icon">✅</div>
+                <h3 class="result-title">Certificate Verified Successfully!</h3>
+                <p style="color: #10b981; margin-bottom: 1rem;">This certificate is authentic and valid.</p>
+                <div class="result-details">
+                    <div class="result-row">
+                        <span class="result-label">Certificate ID:</span>
+                        <span class="result-value">${certId}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Student Name:</span>
+                        <span class="result-value">${certData.studentName}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Course:</span>
+                        <span class="result-value">${certData.courseName}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Duration:</span>
+                        <span class="result-value">${certData.duration}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Issue Date:</span>
+                        <span class="result-value">${certData.issueDate}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Instructor:</span>
+                        <span class="result-value">${certData.instructor}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Grade:</span>
+                        <span class="result-value">${certData.grade}</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-label">Status:</span>
+                        <span class="result-value" style="color: #10b981;">● ${certData.status}</span>
+                    </div>
+                </div>
+                <p style="color: #a0a0a0; margin-top: 1rem; font-size: 0.9rem;">
+                    This certificate was issued by Hexawave.code and has been verified against our records.
+                </p>
+            `;
+        }
+
+        function showError(resultDiv, message) {
+            resultDiv.className = 'verify-result error show';
+            resultDiv.innerHTML = `
+                <div class="result-icon">❌</div>
+                <h3 class="result-title">Verification Failed</h3>
+                <p style="color: #ef4444;">${message}</p>
+                <p style="color: #a0a0a0; margin-top: 1rem; font-size: 0.9rem;">
+                    If you believe this is an error, please contact support@hexawave.code
+                </p>
+            `;
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Certificate Modal
+        function showCertificate() {
+            document.getElementById('certificateModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificateModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function downloadCertificate() {
+            alert('Certificate download started! Your certificate will be saved as PDF.');
+        }
+
+        function shareCertificate() {
+            const url = 'https://hexawave.code/verify/HW-PY-2025-ST-47821';
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Python Programming Certificate',
+                    text: 'I just completed Python Programming at Hexawave.code!',
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(url);
+                alert('Certificate link copied to clipboard!');
+            }
+        }
+
+        // 3D Canvas Background Animation
+        const canvas = document.getElementById('canvas3d');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.z = Math.random() * 1000;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.vz = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.z -= this.vz;
+                if (this.z <= 0) {
+                    this.z = 1000;
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                }
+            }
+
+            draw() {
+                const scale = 1000 / this.z;
+                const x2d = (this.x - canvas.width / 2) * scale + canvas.width / 2;
+                const y2d = (this.y - canvas.height / 2) * scale + canvas.height / 2;
+                const size = scale * 2;
+
+                ctx.fillStyle = `rgba(102, 126, 234, ${1 - this.z / 1000})`;
+                ctx.beginPath();
+                ctx.arc(x2d, y2d, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(10, 14, 39, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Enroll button functionality
+        document.querySelectorAll('.enroll-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const originalText = e.target.textContent;
+                e.target.textContent = 'Enrolled ✓';
+                e.target.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                setTimeout(() => {
+                    e.target.textContent = originalText;
+                    e.target.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                }, 2000);
+            });
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCertificate();
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('certificateModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCertificate();
+            }
+        });
+    </script>
+</body>
+</html>
